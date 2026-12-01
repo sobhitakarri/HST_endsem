@@ -1,0 +1,48 @@
+{
+  "plain_stratified_5fold": {
+    "acc_mean": 92.09,
+    "acc_per_seed": [
+      92.93,
+      91.16,
+      92.17
+    ],
+    "mcc_mean": 0.8158,
+    "mcc_per_seed": [
+      0.8358,
+      0.7938,
+      0.8178
+    ]
+  },
+  "grouped_5fold": {
+    "acc_mean": 83.5,
+    "acc_per_seed": [
+      81.82,
+      83.33,
+      85.35
+    ],
+    "mcc_mean": 0.6721,
+    "mcc_per_seed": [
+      0.6446,
+      0.671,
+      0.7006
+    ]
+  },
+  "sibling_leakage_gap_acc": 8.59,
+  "auc": {
+    "all": 0.9022,
+    "leaked_trojans_vs_clean": 0.9232,
+    "noleak_trojans_vs_clean": 0.8258,
+    "noleak_auc_95ci": [
+      0.8258,
+      0.6961,
+      0.9291
+    ],
+    "auc_drop_leaked_minus_noleak_95ci": [
+      0.0974,
+      -0.007,
+      0.225
+    ],
+    "n_leaked_trojans": 211,
+    "n_noleak_trojans": 58
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "ml_recall_leaked_trojans": [
+    206,
+    211
+  ],
+  "ml_recall_noleak_trojans": [
+    54,
+    58
+  ],
+  "ml_clean_specificity": [
+    62,
+    127
+  ],
+  "balanced_cascade_fp": {
+    "total": 17,
+    "stage1_confident": 11,
+    "stage2_llm": 6
+  },
+  "matched_paired": {
+    "unmasked": {
+      "mcc": 0.5434,
+      "clean_recall": 0.5806,
+      "trojan_recall": 0.9549
+    },
+    "fixed_sanitizer": {
+      "mcc": 0.6757,
+      "clean_recall": 0.871,
+      "trojan_recall": 0.9286,
+      "mcc_drop_vs_unmasked": [
+        -0.1345,
+        -0.3135,
+        0.0668
+      ]
+    },
+    "masked_ids": {
+      "mcc": 0.4237,
+      "clean_recall": 0.4839,
+      "trojan_recall": 0.9398,
+      "mcc_drop_vs_unmasked": [
+        0.1196,
+        -0.0244,
+        0.2743
+      ]
+    },
+    "masked_ids_nums": {
+      "mcc": 0.4141,
+      "clean_recall": 0.4839,
+      "trojan_recall": 0.9361,
+      "mcc_drop_vs_unmasked": [
+        0.1279,
+        -0.0018,
+        0.284
+      ]
+    }
+  }
+}

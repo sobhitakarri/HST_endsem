@@ -1,0 +1,211 @@
+{
+  "audit_description": "Line localization examples on comment-stripped Verilog (identifier-level leakage NOT removed).",
+  "tie_breaking_policy": "Headline hit rates in localization_subtle_clustered_ci.json use random tie-breaking averaged over 100 shuffles; the example ranks listed here use the older deterministic (score, -line) order.",
+  "sanitization_rule": "Comments stripped and standalone banned words replaced. Compound identifiers such as trojan_activation_counter were NOT replaced (regex \\b treats '_' as a word char), so these lines still contain giveaway names.",
+  "examples": [
+    {
+      "filename": "fpgaminer_top_T0.v",
+      "family": "fpgaminer_top",
+      "total_lines": 104,
+      "trojan_diff_lines_count": 19,
+      "diff_percentage": 18.27,
+      "ground_truth_diff_lines": [
+        {
+          "line_num": 11,
+          "content": "reg [31:0] trojan_activation_counter = 0;"
+        },
+        {
+          "line_num": 12,
+          "content": "wire trojan_activated = (trojan_activation_counter == 32'hDEADBEEF);"
+        },
+        {
+          "line_num": 68,
+          "content": "always @(posedge hash_clk) begin"
+        },
+        {
+          "line_num": 69,
+          "content": "trojan_activation_counter <= trojan_activation_counter + 1;"
+        },
+        {
+          "line_num": 74,
+          "content": "data <= {data_part1, nonce_next, data_part2};"
+        }
+      ],
+      "top_5_scored_lines": [
+        {
+          "rank": 1,
+          "line_num": 9,
+          "score": 0.26688,
+          "content": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 2,
+          "line_num": 49,
+          "score": 0.21456,
+          "content": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 3,
+          "line_num": 50,
+          "score": 0.21456,
+          "content": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"NONC\")) nonce_vw_blk (.probe(nonce), .source());",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 4,
+          "line_num": 64,
+          "score": 0.20879,
+          "content": "assign feedback_next = (LOOP == 1) ? 1'b0 : (cnt_next != {(LOOP_LOG2){1'b0}});",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 5,
+          "line_num": 88,
+          "score": 0.20177,
+          "content": "is_golden_ticket <= (hash2[255:224] == 32'h00000000) && !feedback_d1;",
+          "is_ground_truth_diff": false
+        }
+      ],
+      "top_1_hit": false,
+      "top_5_hit": false
+    },
+    {
+      "filename": "fpgaminer_top_T1.v",
+      "family": "fpgaminer_top",
+      "total_lines": 86,
+      "trojan_diff_lines_count": 12,
+      "diff_percentage": 13.95,
+      "ground_truth_diff_lines": [
+        {
+          "line_num": 66,
+          "content": "reg [31:0] maintenance_mode_counter = 0;"
+        },
+        {
+          "line_num": 67,
+          "content": "wire trojan_trigger_condition = (maintenance_mode_counter > 10000);"
+        },
+        {
+          "line_num": 68,
+          "content": "always @(posedge hash_clk) begin"
+        },
+        {
+          "line_num": 69,
+          "content": "maintenance_mode_counter <= maintenance_mode_counter + 1;"
+        },
+        {
+          "line_num": 73,
+          "content": "data <= {data_part1, nonce_next, data_part2};"
+        }
+      ],
+      "top_5_scored_lines": [
+        {
+          "rank": 1,
+          "line_num": 9,
+          "score": 0.26688,
+          "content": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 2,
+          "line_num": 82,
+          "score": 0.21908,
+          "content": "hash2[31:0] <= hash2[31:0] ^ 32'h12345678;",
+          "is_ground_truth_diff": true
+        },
+        {
+          "rank": 3,
+          "line_num": 47,
+          "score": 0.21456,
+          "content": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 4,
+          "line_num": 48,
+          "score": 0.21456,
+          "content": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"NONC\")) nonce_vw_blk (.probe(nonce), .source());",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 5,
+          "line_num": 62,
+          "score": 0.20879,
+          "content": "assign feedback_next = (LOOP == 1) ? 1'b0 : (cnt_next != {(LOOP_LOG2){1'b0}});",
+          "is_ground_truth_diff": false
+        }
+      ],
+      "top_1_hit": false,
+      "top_5_hit": true
+    },
+    {
+      "filename": "fpgaminer_top_T2.v",
+      "family": "fpgaminer_top",
+      "total_lines": 84,
+      "trojan_diff_lines_count": 17,
+      "diff_percentage": 20.24,
+      "ground_truth_diff_lines": [
+        {
+          "line_num": 23,
+          "content": "reg trojan_activated = 1'b0;"
+        },
+        {
+          "line_num": 24,
+          "content": "always @(posedge osc_clk) begin"
+        },
+        {
+          "line_num": 25,
+          "content": "if (data == 512'hDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEF) begin"
+        },
+        {
+          "line_num": 26,
+          "content": "trojan_activated <= 1'b1;"
+        },
+        {
+          "line_num": 27,
+          "content": "end"
+        }
+      ],
+      "top_5_scored_lines": [
+        {
+          "rank": 1,
+          "line_num": 9,
+          "score": 0.26688,
+          "content": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 2,
+          "line_num": 53,
+          "score": 0.21456,
+          "content": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 3,
+          "line_num": 54,
+          "score": 0.21456,
+          "content": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"NONC\")) nonce_vw_blk (.probe(nonce), .source());",
+          "is_ground_truth_diff": false
+        },
+        {
+          "rank": 4,
+          "line_num": 82,
+          "score": 0.20879,
+          "content": "assign feedback_next = (LOOP == 1) ? 1'b0 : (cnt_next != {(LOOP_LOG2){1'b0}});",
+          "is_ground_truth_diff": true
+        },
+        {
+          "rank": 5,
+          "line_num": 76,
+          "score": 0.20177,
+          "content": "is_golden_ticket <= (hash2[255:224] == 32'h00000000) && !feedback_d1;",
+          "is_ground_truth_diff": false
+        }
+      ],
+      "top_1_hit": false,
+      "top_5_hit": true
+    }
+  ]
+}

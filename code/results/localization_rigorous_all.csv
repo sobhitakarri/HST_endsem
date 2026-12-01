@@ -1,0 +1,5 @@
+Top-K,Model Hit Rate (%),Random Baseline (%),Net Lift (% points),Relative Lift
+Top-1,64.29,46.42,17.87,1.38x
+Top-3,77.82,75.14,2.68,1.04x
+Top-5,89.47,84.7,4.78,1.06x
+Top-10,95.86,93.19,2.67,1.03x

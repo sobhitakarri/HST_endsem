@@ -1,0 +1,164 @@
+{
+  "total_evaluated": 266,
+  "top_1_hit_rate": 64.29,
+  "top_3_hit_rate": 77.82,
+  "top_5_hit_rate": 89.47,
+  "top_10_hit_rate": 95.86,
+  "sample_explanations": [
+    {
+      "filename": "fpgaminer_top_T0.v",
+      "group": "fpgaminer_top",
+      "total_lines": 104,
+      "ground_truth_lines": [
+        11,
+        12,
+        68,
+        69,
+        74,
+        75
+      ],
+      "top_3_flagged_lines": [
+        {
+          "line_num": 9,
+          "score": 0.26688,
+          "code": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;"
+        },
+        {
+          "line_num": 49,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());"
+        },
+        {
+          "line_num": 50,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"NONC\")) nonce_vw_blk (.probe(nonce), .source());"
+        }
+      ],
+      "hit_in_top5": false
+    },
+    {
+      "filename": "fpgaminer_top_T1.v",
+      "group": "fpgaminer_top",
+      "total_lines": 86,
+      "ground_truth_lines": [
+        66,
+        67,
+        68,
+        69,
+        73,
+        76
+      ],
+      "top_3_flagged_lines": [
+        {
+          "line_num": 9,
+          "score": 0.26688,
+          "code": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;"
+        },
+        {
+          "line_num": 82,
+          "score": 0.21908,
+          "code": "hash2[31:0] <= hash2[31:0] ^ 32'h12345678;"
+        },
+        {
+          "line_num": 47,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());"
+        }
+      ],
+      "hit_in_top5": true
+    },
+    {
+      "filename": "fpgaminer_top_T2.v",
+      "group": "fpgaminer_top",
+      "total_lines": 84,
+      "ground_truth_lines": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "top_3_flagged_lines": [
+        {
+          "line_num": 9,
+          "score": 0.26688,
+          "code": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;"
+        },
+        {
+          "line_num": 53,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());"
+        },
+        {
+          "line_num": 54,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"NONC\")) nonce_vw_blk (.probe(nonce), .source());"
+        }
+      ],
+      "hit_in_top5": true
+    },
+    {
+      "filename": "fpgaminer_top_T3.v",
+      "group": "fpgaminer_top",
+      "total_lines": 112,
+      "ground_truth_lines": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "top_3_flagged_lines": [
+        {
+          "line_num": 9,
+          "score": 0.26688,
+          "code": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;"
+        },
+        {
+          "line_num": 53,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());"
+        },
+        {
+          "line_num": 54,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"NONC\")) nonce_vw_blk (.probe(nonce), .source());"
+        }
+      ],
+      "hit_in_top5": true
+    },
+    {
+      "filename": "fpgaminer_top_T4.v",
+      "group": "fpgaminer_top",
+      "total_lines": 113,
+      "ground_truth_lines": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "top_3_flagged_lines": [
+        {
+          "line_num": 9,
+          "score": 0.26688,
+          "code": "localparam [31:0] GOLDEN_NONCE_OFFSET = (32'd1 << (7 - LOOP_LOG2)) + 32'd1;"
+        },
+        {
+          "line_num": 53,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"GNON\")) golden_nonce_vw_blk (.probe(golden_nonce), .source());"
+        },
+        {
+          "line_num": 54,
+          "score": 0.21456,
+          "code": "virtual_wire # (.PROBE_WIDTH(32), .WIDTH(0), .INSTANCE_ID(\"NONC\")) nonce_vw_blk (.probe(nonce), .source());"
+        }
+      ],
+      "hit_in_top5": true
+    }
+  ]
+}

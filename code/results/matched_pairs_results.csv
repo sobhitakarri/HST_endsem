@@ -1,0 +1,6 @@
+Model,Accuracy (%),Balanced Acc (%),Clean Recall (%),Trojan Recall (%),F1-Score (%),MCC
+All-Trojan Majority Baseline,89.56,50.0,0.0,100.0,94.49,0.0
+Logistic Regression (Class-Weighted),73.74,59.69,41.94,77.44,84.08,0.1376
+Decision Tree,87.88,76.13,61.29,90.98,93.08,0.4542
+Random Forest,88.22,62.07,29.03,95.11,93.53,0.2819
+AdaBoost Classifier,91.58,76.78,58.06,95.49,95.31,0.5434

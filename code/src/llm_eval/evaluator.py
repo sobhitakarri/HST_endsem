@@ -85,7 +85,7 @@ class LLMEvaluator:
             self.api_url = f"{host.rstrip('/')}/api/chat"
             self.api_key = ""
 
-    def _call_api(self, system_prompt: str, user_prompt: str, max_retries: int = 6) -> str:
+    def _call_api(self, system_prompt: str, user_prompt: str, max_retries: int = 12) -> str:
         """Calls the configured LLM backend with automatic 429 rate-limit backoff."""
         if self.provider in ("groq", "openai"):
             headers = {
@@ -99,19 +99,22 @@ class LLMEvaluator:
                     {"role": "user", "content": user_prompt},
                 ],
                 "temperature": 0.0,
-                "max_tokens": 256,
+                "max_tokens": 128,
             }
             for attempt in range(max_retries):
                 resp = requests.post(self.api_url, headers=headers, json=payload, timeout=60)
                 if resp.status_code == 429:
-                    wait = float(resp.headers.get("Retry-After", 10 + 5 * attempt))
+                    retry_hdr = float(resp.headers.get("Retry-After", 0) or 0)
+                    wait = max(retry_hdr, 12 + 5 * attempt)
                     time.sleep(min(wait, 65))
                     continue
                 resp.raise_for_status()
-                # Proactive pacing if remaining tokens are below 2,000
+                # Proactive pacing for 8,000 TPM free tier
                 rem_tok = resp.headers.get("x-ratelimit-remaining-tokens")
-                if rem_tok is not None and int(rem_tok) < 2000:
-                    time.sleep(8)
+                if rem_tok is not None and int(rem_tok) < 3000:
+                    time.sleep(15)
+                else:
+                    time.sleep(4)
                 return resp.json()["choices"][0]["message"].get("content", "") or ""
             raise RuntimeError("Exceeded max retries due to rate limiting (429).")
 
@@ -163,6 +166,7 @@ class LLMEvaluator:
         rec = recall_score(y_true, y_pred, zero_division=0) * 100
         prec = precision_score(y_true, y_pred, zero_division=0) * 100
         f1 = f1_score(y_true, y_pred, zero_division=0) * 100
+        print(f" Acc={acc:.2f}% | Rec={rec:.2f}% | F1={f1:.2f}%", flush=True)
 
         return {
             "Approach": f"{self.model_name} ({strategy_name})",

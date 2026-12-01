@@ -1,0 +1,45 @@
+{
+  "optimal_source_majority": {
+    "accuracy": 94.95,
+    "balanced_acc": 93.37,
+    "clean_recall": 88.98,
+    "trojan_recall": 97.77,
+    "precision": 94.95,
+    "f1": 96.34,
+    "mcc": 0.8831,
+    "correct_count": 376,
+    "total_count": 396
+  },
+  "matched_pairs_bootstrap_95ci": {
+    "accuracy": [
+      91.59,
+      88.42,
+      94.46
+    ],
+    "balanced_acc": [
+      77.01,
+      68.3,
+      85.75
+    ],
+    "clean_recall": [
+      58.55,
+      40.59,
+      76.67
+    ],
+    "trojan_recall": [
+      95.47,
+      91.67,
+      98.77
+    ],
+    "f1": [
+      95.3,
+      93.43,
+      96.96
+    ],
+    "mcc": [
+      0.5498,
+      0.4088,
+      0.6955
+    ]
+  }
+}

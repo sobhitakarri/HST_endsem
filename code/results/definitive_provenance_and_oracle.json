@@ -1,0 +1,51 @@
+{
+  "provenance_crosstab": {
+    "0": {
+      "alexforencich": 44,
+      "secworks": 32,
+      "seed_golden": 22,
+      "seed_trojan": 0,
+      "zenodo": 29,
+      "All": 127
+    },
+    "1": {
+      "alexforencich": 0,
+      "secworks": 0,
+      "seed_golden": 0,
+      "seed_trojan": 6,
+      "zenodo": 263,
+      "All": 269
+    },
+    "All": {
+      "alexforencich": 44,
+      "secworks": 32,
+      "seed_golden": 22,
+      "seed_trojan": 6,
+      "zenodo": 292,
+      "All": 396
+    }
+  },
+  "overlap_files_count": 2,
+  "overlap_files_sample": [
+    "uart_rx.v",
+    "uart_tx.v"
+  ],
+  "source_majority_baseline": {
+    "accuracy": 92.68,
+    "balanced_acc": 88.58,
+    "clean_recall": 77.17,
+    "trojan_recall": 100.0,
+    "precision": 90.27,
+    "f1": 94.89,
+    "mcc": 0.8346,
+    "correct_count": 367,
+    "total_count": 396
+  },
+  "full_dataset_adaboost_grouped_cv": {
+    "accuracy": 83.84,
+    "balanced_acc": 85.61,
+    "clean_recall": 90.55,
+    "trojan_recall": 80.67,
+    "mcc": 0.6731
+  }
+}

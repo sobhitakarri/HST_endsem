@@ -1,0 +1,141 @@
+{
+  "evaluation_protocol": "Pooled Out-Of-Fold predictions under 5-fold StratifiedGroupKFold (seed=42) on 29 matched families (N=297)",
+  "matched_pairs_count": 297,
+  "clean_count": 31,
+  "trojan_count": 266,
+  "unmasked_adaboost": {
+    "accuracy": 91.58,
+    "balanced_acc": 76.78,
+    "clean_recall": 58.06,
+    "trojan_recall": 95.49,
+    "precision": 95.13,
+    "f1": 95.31,
+    "mcc": 0.5434,
+    "tp": 254,
+    "fp": 13,
+    "tn": 18,
+    "fn": 12,
+    "mcc_95ci": [
+      0.5434,
+      0.4088,
+      0.6955
+    ],
+    "clean_recall_95ci": [
+      58.06,
+      40.59,
+      76.67
+    ]
+  },
+  "length_only_control": {
+    "accuracy": 38.72,
+    "balanced_acc": 54.39,
+    "clean_recall": 74.19,
+    "trojan_recall": 34.59,
+    "precision": 92.0,
+    "f1": 50.27,
+    "mcc": 0.0568,
+    "tp": 92,
+    "fp": 8,
+    "tn": 23,
+    "fn": 174,
+    "mcc_95ci": [
+      0.0568,
+      -0.0121,
+      0.1281
+    ],
+    "clean_recall_95ci": [
+      74.19,
+      58.03,
+      88.24
+    ],
+    "mcc_drop_vs_unmasked_95ci": [
+      0.4866,
+      0.3342,
+      0.647
+    ]
+  },
+  "fixed_sanitizer_control": {
+    "accuracy": 91.25,
+    "balanced_acc": 87.99,
+    "clean_recall": 83.87,
+    "trojan_recall": 92.11,
+    "precision": 98.0,
+    "f1": 94.96,
+    "mcc": 0.6365,
+    "tp": 245,
+    "fp": 5,
+    "tn": 26,
+    "fn": 21,
+    "mcc_95ci": [
+      0.6365,
+      0.5029,
+      0.8035
+    ],
+    "clean_recall_95ci": [
+      83.87,
+      71.88,
+      96.55
+    ],
+    "mcc_drop_vs_unmasked_95ci": [
+      -0.0931,
+      -0.2736,
+      0.08
+    ]
+  },
+  "canonicalized_identifier_control": {
+    "accuracy": 89.23,
+    "balanced_acc": 71.19,
+    "clean_recall": 48.39,
+    "trojan_recall": 93.98,
+    "precision": 93.98,
+    "f1": 93.98,
+    "mcc": 0.4237,
+    "tp": 250,
+    "fp": 16,
+    "tn": 15,
+    "fn": 16,
+    "mcc_95ci": [
+      0.4237,
+      0.2917,
+      0.5921
+    ],
+    "clean_recall_95ci": [
+      48.39,
+      31.25,
+      66.67
+    ],
+    "mcc_drop_vs_unmasked_95ci": [
+      0.1196,
+      -0.0222,
+      0.2673
+    ]
+  },
+  "canonicalized_plus_constants_control": {
+    "accuracy": 88.89,
+    "balanced_acc": 71.0,
+    "clean_recall": 48.39,
+    "trojan_recall": 93.61,
+    "precision": 93.96,
+    "f1": 93.79,
+    "mcc": 0.4141,
+    "tp": 249,
+    "fp": 16,
+    "tn": 15,
+    "fn": 17,
+    "mcc_95ci": [
+      0.4141,
+      0.2929,
+      0.5586
+    ],
+    "clean_recall_95ci": [
+      48.39,
+      31.42,
+      66.67
+    ],
+    "mcc_drop_vs_unmasked_95ci": [
+      0.1292,
+      -0.005,
+      0.2698
+    ]
+  }
+}

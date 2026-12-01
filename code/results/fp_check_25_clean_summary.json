@@ -1,0 +1,28 @@
+{
+  "n_target": 25,
+  "n_http200": 25,
+  "n_parsed": 25,
+  "n_unparsed": 0,
+  "n_truncated": 1,
+  "fp_count": 0,
+  "fp_rate_pct": 0.0,
+  "fp_rate_95ci_clopper_pearson": [
+    0.0,
+    13.72
+  ],
+  "clean_specificity_pct": 100.0,
+  "mean_latency_s": 1.77,
+  "by_repo": {
+    "alexforencich": {
+      "n_parsed": 14,
+      "fp_count": 0,
+      "fp_rate_pct": 0.0
+    },
+    "secworks": {
+      "n_parsed": 11,
+      "fp_count": 0,
+      "fp_rate_pct": 0.0
+    }
+  },
+  "fp_filenames": []
+}
