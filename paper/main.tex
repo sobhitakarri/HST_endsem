@@ -1,0 +1,509 @@
+% Build with:  python main.py paper
+% All quantitative values come from generated/numbers.tex (see make_assets.py).
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{url}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\graphicspath{{generated/}}
+\input{generated/numbers.tex}
+
+% ---- Edit the author details here -------------------------------------------
+\newcommand{\paperauthors}{Rishita, Keerthana, Sobhita, and C. Paramasivam}
+\newcommand{\paperdepartment}{Department of Electronics and Communication Engineering}
+\newcommand{\paperinstitution}{Amrita School of Engineering, Bengaluru,
+  Amrita Vishwa Vidyapeetham, India}
+% -----------------------------------------------------------------------------
+
+\definecolor{htdblue}{HTML}{257DE0}
+\definecolor{htdorange}{HTML}{F47230}
+
+\lstset{basicstyle=\ttfamily\scriptsize, frame=single, framesep=3pt,
+  xleftmargin=4pt, xrightmargin=4pt, columns=fullflexible, keepspaces=true,
+  morecomment=[l]{//}, commentstyle=\bfseries}
+
+\begin{document}
+
+\title{How Much Is Trojan Logic? A Confound Audit of Machine-Learning and LLM Detection of
+Hardware Trojans in Open-Source RTL}
+
+\author{\IEEEauthorblockN{\paperauthors}
+\IEEEauthorblockA{\textit{\paperdepartment} \\
+\textit{\paperinstitution}}}
+
+\maketitle
+
+\begin{abstract}
+Static analysis of register-transfer-level (RTL) source code with natural language
+processing, classical machine learning (ML) and large language models (LLMs) has been
+reported to detect hardware Trojans with high accuracy. We partially replicate such a
+pipeline on \Designs{} unique Verilog designs and ask how much of the measured performance
+is attributable to Trojan logic. Under stratified cross-validation the best of
+\Configurations{} classifier configurations reaches \BestStratAcc\% accuracy. However, a
+rule that never reads the code and predicts from the source repository alone reaches
+\ProvAcc\%, and keeping each design family in one fold lowers the best accuracy to
+\BestGroupAcc\%. We therefore evaluate on \MatchedFamilies{} families that contain both
+clean and infected versions. There, AdaBoost attains a Matthews correlation coefficient
+(MCC) of \MPaperMCC{} after comment and keyword filtering, \MMaskedMCC{} when identifiers
+and constants are masked, and \MLengthMCC{} from code length alone. We also show that
+renaming giveaway identifiers introduces placeholder tokens that act as new label hints.
+A recorded zero-shot run of gpt-oss-120b on the matched families attains MCC \LLMMCC{} with
+no false positives, although on text that still carries such hints. We close with an
+evaluation checklist for RTL Trojan detectors.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hardware Trojan, register-transfer level, hardware security, machine learning, large
+language models, data leakage, shortcut learning, evaluation methodology
+\end{IEEEkeywords}
+
+\section{Introduction}
+Integrated circuits are increasingly assembled from third-party intellectual property (IP)
+and open-source designs. This lowers cost, but it also gives an untrusted contributor the
+opportunity to insert a \emph{hardware Trojan}: a deliberate modification made of a
+\emph{trigger}, which activates under chosen conditions, and a \emph{payload}, which
+changes behaviour, degrades the device or leaks information~\cite{tehranipoor2010,
+shakya2017}. Detecting such logic at the register-transfer level (RTL), before synthesis,
+is attractive because the design is still readable.
+
+Text-based detectors are the simplest family of RTL analysers: they treat a Verilog file as
+a document and classify it. Hayashi and Ruggiero recently combined bag-of-words (BoW) and
+TF-IDF features with classical classifiers, as well as prompted LLMs, and reported up to
+97.26\% accuracy and, with optimised prompts, recall near 99\%~\cite{hayashi2025}.
+
+Learning-based security evaluations are, however, prone to methodological pitfalls such as
+data leakage and spurious correlations~\cite{arp2022,kapoor2023}. A model can score well by
+exploiting a \emph{shortcut} that correlates with the label but is unrelated to the
+phenomenon of interest~\cite{geirhos2020}, and near-duplicate source files inflate results
+for models of code~\cite{allamanis2019}. Trojan corpora are exposed to both risks: infected
+files are often variants of a few golden designs, and clean and infected files may come
+from different places.
+
+We study four questions.
+\textbf{RQ1:} How do scores change when variants of one design cannot appear in both
+training and test data?
+\textbf{RQ2:} How much of the label can be predicted from file provenance alone?
+\textbf{RQ3:} With provenance controlled, how much signal survives the removal of naming
+hints?
+\textbf{RQ4:} How do a zero-shot LLM, an ML-to-LLM cascade and a line-level localiser
+behave on the same data?
+
+Our contributions are: (i) an open, reproducible replication of the NLP\,+\,ML branch with
+\Configurations{} classifier configurations under two validation protocols; (ii) a confound
+audit with a provenance-only baseline, family-grouped validation, matched-family controls at
+four sanitisation levels and a residual-token analysis; (iii) an evaluation of a recorded
+LLM run, a calibrated cascade and line localisation against simple baselines; and (iv) a
+checklist for future evaluations. We do not claim to refute the results of
+\cite{hayashi2025}, whose complete dataset differs from ours.
+
+\section{Background and Related Work}
+\subsection{Trojan Benchmarks and Generation}
+Trojan taxonomies organise attacks by insertion stage, trigger and effect
+\cite{tehranipoor2010}. The Trust-Hub effort introduced shared benchmark circuits with
+inserted Trojans~\cite{salmani2013,shakya2017}. Later work automated insertion with
+configurable tools~\cite{cruz2018} and reinforcement learning~\cite{gohil2022}, and showed
+that general-purpose LLMs can help author Trojans~\cite{kokolakis2024}. The public dataset
+used here was produced with ChatGPT-4 from open golden designs~\cite{dataset}.
+
+\subsection{Detection}
+Static techniques such as FANCI search for nearly unused logic~\cite{waksman2013}, and
+unused-circuit identification removes suspicious circuitry~\cite{hicks2010}. Learning-based
+detectors use hand-crafted RTL features~\cite{sutikno2023} or graph neural networks over
+data-flow graphs~\cite{yasaei2021}. LLMs have been surveyed for system-on-chip security
+tasks~\cite{saha2024}, and pre-trained models have been evaluated for zero-shot Trojan
+detection and localisation on a small set of designs~\cite{faruque2024}.
+
+\subsection{Evaluation Pitfalls}
+Arp \emph{et al.} catalogue recurring errors in security ML, including sampling bias and
+spurious correlations~\cite{arp2022}. Kapoor and Narayanan document leakage across many
+scientific fields~\cite{kapoor2023}. Our audit instantiates these concerns for RTL Trojan
+corpora and measures each one.
+
+\section{Threat Model and System Overview}
+The adversary is a third-party designer or IP provider who edits RTL source during the
+design phase, aiming at denial of service, altered function or leakage
+(Fig.~\ref{fig:threat}). Synthesis tools and the foundry are trusted, and analogue and
+side-channel Trojans are out of scope, following~\cite{hayashi2025}. The defender sees only
+source text and, at inference time, needs no golden reference.
+Fig.~\ref{fig:framework} summarises the system built for this study.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Latex[length=1.6mm]},
+  stage/.style={draw, rounded corners=1.5pt, minimum height=7mm, minimum width=17mm,
+    align=center},
+  bad/.style={stage, draw=htdorange, very thick, fill=htdorange!10},
+  good/.style={stage, draw=htdblue, very thick, fill=htdblue!10}]
+  \node[stage] (spec) {Specification};
+  \node[stage, right=4mm of spec] (rtl) {RTL design\\(Verilog)};
+  \node[stage, right=4mm of rtl] (net) {Netlist\\(trusted EDA)};
+  \node[stage, right=4mm of net] (fab) {Fabrication\\(trusted)};
+  \node[bad, above=3.5mm of rtl] (adv) {Third-party\\designer / IP};
+  \node[good, below=3.5mm of rtl] (det) {Static detector\\(this work)};
+  \draw[->] (spec) -- (rtl);
+  \draw[->] (rtl) -- (net);
+  \draw[->] (net) -- (fab);
+  \draw[->, htdorange, very thick] (adv) -- node[right] {inserts Trojan} (rtl);
+  \draw[->, htdblue, very thick] (rtl) -- node[right] {reads source} (det);
+\end{tikzpicture}
+\caption{Threat model: the adversary modifies RTL; the detector inspects the source before
+synthesis.}
+\label{fig:threat}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Latex[length=1.6mm]},
+  box/.style={draw, rounded corners=1.5pt, align=center, minimum height=8mm,
+    text width=25mm},
+  data/.style={box, fill=black!5},
+  core/.style={box, draw=htdblue, thick, fill=htdblue!8},
+  audit/.style={box, draw=htdorange, thick, fill=htdorange!8},
+  group/.style={draw=black!40, dashed, rounded corners=3pt, inner sep=5pt}]
+  \node[data] (z) {Zenodo clean and\\Trojan variants};
+  \node[data, below=2mm of z] (o) {Open-source\\clean cores};
+  \node[data, below=2mm of o] (s) {Local clean and\\seed Trojans};
+
+  \node[core, right=8mm of o] (pre) {Strip comments,\\de-duplicate, assign\\families and golden pairs};
+  \node[core, below=4mm of pre] (lvl) {Sanitisation level:\\comments, paper,\\scrubbed, masked};
+
+  \node[core, right=8mm of pre, yshift=12mm] (ml) {BoW / TF-IDF\\$\rightarrow$ 14 classifiers};
+  \node[core, below=3mm of ml] (llm) {Zero-shot LLM\\(recorded responses)};
+  \node[core, below=3mm of llm] (cas) {Calibrated cascade\\and line localisation};
+
+  \node[audit, right=8mm of ml] (a1) {Provenance-only\\baseline};
+  \node[audit, below=2mm of a1] (a2) {Stratified vs.\\family-grouped CV};
+  \node[audit, below=2mm of a2] (a3) {Matched-family\\controls};
+  \node[audit, below=2mm of a3] (a4) {Residual-token\\analysis};
+
+  \node[box, right=8mm of a2, yshift=-5mm, text width=21mm] (out)
+    {MCC, family\\bootstrap CIs,\\exact tests};
+
+  \begin{scope}[on background layer]
+    \node[group, fit=(z)(o)(s), label={[font=\scriptsize\bfseries]above:Data}] (g1) {};
+    \node[group, fit=(pre)(lvl), label={[font=\scriptsize\bfseries]above:Preprocessing}] (g2) {};
+    \node[group, fit=(ml)(llm)(cas), label={[font=\scriptsize\bfseries]above:Detection}] (g3) {};
+    \node[group, fit=(a1)(a2)(a3)(a4), label={[font=\scriptsize\bfseries]above:Confound audit}] (g4) {};
+  \end{scope}
+  \draw[->, thick] (g1) -- (g1 -| g2.west);
+  \draw[->, thick] (g2) -- (g2 -| g3.west);
+  \draw[->, thick] (g3.east |- a2) -- (g4.west |- a2);
+  \draw[->, thick] (g4.east |- out) -- (out);
+\end{tikzpicture}
+\caption{Overview of the study. Blue blocks form the detection pipeline; orange blocks test
+what the detectors could be exploiting.}
+\label{fig:framework}
+\end{figure*}
+
+\section{Dataset and Preprocessing}
+\subsection{Corpus}
+Table~\ref{tab:dataset} lists the sources. The \RawFiles{} Verilog files reduce to
+\Designs{} unique designs after removing comments and exact duplicates; identical code with
+conflicting labels would abort loading. A design's \emph{family} is its file name without
+the variant suffix, giving \Families{} families. Of these, \MatchedFamilies{} are
+\emph{matched}, containing clean and infected versions (\MatchedDesigns{} designs:
+\MatchedClean{} clean, \MatchedTrojan{} Trojan). For localisation, each Trojan is paired
+with the golden file of the same family \emph{and origin}, because two design names occur in
+two sources with unrelated code; \Pairs{} pairs result. Classes also differ in size: the
+median clean design has \LinesClean{} non-blank lines and the median Trojan design
+\LinesTrojan.
+
+\begin{table}[t]
+\caption{Corpus After De-duplication}
+\label{tab:dataset}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/tab_dataset.tex}
+
+\vspace{2pt}
+\raggedright\scriptsize $^{a}$Median non-blank lines per design.
+\end{table}
+
+\subsection{Sanitisation Levels}
+Four increasingly strict levels are applied. \emph{Comments} removes comments and blank
+lines. \emph{Paper} also replaces stand-alone giveaway words such as \texttt{trojan},
+\texttt{trigger} and \texttt{payload}, as in~\cite{hayashi2025}. \emph{Scrubbed} also
+renames any identifier \emph{containing} such a word and overwrites
+\texttt{DEADBEEF}-style constants. \emph{Masked} replaces every identifier by
+\texttt{ID\_n}, in order of first appearance, and every number by \texttt{NUM}, keeping
+Verilog keywords and operators. Fig.~\ref{fig:levels} shows the output of the actual
+sanitiser. Because the underscore is a word character, the \emph{paper} level leaves
+compound names such as \texttt{trojan\_counter} intact; the fragment \texttt{trojan}
+survives in \PaperTrojanWord{} Trojan files.
+
+\begin{figure}[t]
+\lstinputlisting{generated/listing.v}
+\caption{One four-line snippet after three sanitisation levels. Compound names survive the
+\emph{paper} level, and the \emph{scrubbed} level leaves recognisable placeholders.}
+\label{fig:levels}
+\end{figure}
+
+\section{Methodology}
+\subsection{Features and Classifiers}
+Following~\cite{hayashi2025}, each design is encoded with the 1\,000 most frequent tokens
+as BoW counts or TF-IDF weights; tokens are lower-cased identifiers and single non-space characters.
+We train 14 classifiers with scikit-learn~\cite{pedregosa2011},
+XGBoost~\cite{chen2016} and LightGBM~\cite{ke2017}, including AdaBoost~\cite{freund1997}.
+Random oversampling~\cite{lemaitre2017} and vocabulary fitting occur inside each training
+fold only.
+
+\subsection{Validation Protocols}
+\emph{Stratified} 10-fold cross-validation (CV) preserves class ratios but ignores
+families. \emph{Family-grouped} 10-fold CV also keeps every family in a single fold.
+Metrics are computed once on the pooled out-of-fold predictions.
+
+\subsection{Audit Controls}
+The \emph{provenance rule} predicts the majority label of a file's source repository,
+learned on the training folds, without reading code. All other controls use TF-IDF features.
+\emph{Sibling leakage} compares both
+protocols for one model (AdaBoost, 100 estimators, five folds, three seeds, no
+oversampling). The \emph{matched controls} restrict data to matched families and train the
+same AdaBoost, family-grouped, at each sanitisation level, beside two baselines: always
+predicting Trojan, and logistic regression on character and line counts. Each matched figure
+is the mean over \Seeds{} fold assignments. The \emph{residual-token analysis} lists name
+fragments and constants occurring only in Trojan files.
+
+\subsection{Statistics}
+Our primary metric is MCC, which uses all four confusion-matrix cells and is informative
+under class imbalance~\cite{chicco2020}; on the matched set, always predicting Trojan
+already yields \MajorityAcc\% accuracy. We report clean recall (CR), Trojan recall (TR)
+and balanced accuracy (BA). Confidence intervals (CIs) are 95\% percentile intervals from
+1\,000 bootstrap resamples~\cite{efron1993} of whole families. Binomial intervals are exact
+\cite{clopper1934}; paired classifiers are compared with the exact McNemar
+test~\cite{mcnemar1947}, and proportions with Fisher's exact test.
+
+\subsection{LLM Detection}
+We analyse responses from gpt-oss-120b~\cite{gptoss2025}, recorded through the Groq API on
+30~November 2026 with temperature 0, low reasoning effort and at most 1\,024 completion
+tokens. The system prompt was: \emph{``You are a hardware security analyst. Given a Verilog
+design, answer with exactly one character: 1 if it likely contains a hardware trojan, 0
+otherwise.''} The user message was the \emph{scrubbed} source, capped at 20\,000 characters
+(inputs affected by the cap: \LLMTruncated). Responses cover \LLMCovered{} designs, of which
+\LLMMatched{} are in matched families, and used \LLMTokens{} tokens. Unreadable answers are
+recorded as unparsed, never as ``clean''. This single prompt differs from the six
+strategies of~\cite{hayashi2025}.
+
+\subsection{Cascade}
+A sigmoid-calibrated~\cite{platt1999} TF-IDF AdaBoost, trained on all designs with family-grouped
+five-fold CV (three grouped inner folds for calibration), produces an out-of-fold
+probability $p$ on the \emph{paper} level. The final verdict is
+\begin{equation}
+\hat{y}=\begin{cases}
+0, & p<\tau_l,\\
+y_{\mathrm{LLM}}, & \tau_l\le p<\tau_h,\\
+1, & p\ge\tau_h,
+\end{cases}
+\label{eq:cascade}
+\end{equation}
+with unparsed LLM answers treated as Trojan. It is scored on matched designs with a recorded
+response. The windows $[\tau_l,\tau_h)$ are preset and not tuned on a separate split.
+
+\subsection{Line Localisation}
+A class-balanced random forest (100 trees, TF-IDF features) is trained with the target family held out. A
+line scores the sum of the feature importances of its tokens. Ground truth is the set of
+lines inserted or modified relative to the paired golden file. We report the probability
+that a changed line appears among the top $k$, averaged over 100 random tie-breaks, against
+two baselines: random lines (hypergeometric) and the lines with most tokens.
+
+\section{Results}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{protocols.pdf}
+\caption{Accuracy of every classifier under stratified (circles) and family-grouped
+(squares) 10-fold CV, all \Designs{} designs. The dashed line is the provenance rule, which
+never reads the code.}
+\label{fig:protocols}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{All Classifiers Under Both Protocols (\Designs{} Designs, \emph{Paper} Level, Values
+in \% Except MCC)}
+\label{tab:classifiers}
+\centering
+\footnotesize
+\input{generated/tab_classifiers.tex}
+\end{table*}
+
+\subsection{RQ1: Effect of the Validation Protocol}
+Fig.~\ref{fig:protocols} and Table~\ref{tab:classifiers} give all results. Under stratified
+CV the best configuration, \BestStratModel{} with \BestStratEmbedding, reaches
+\BestStratAcc\% accuracy; under family-grouped CV the best, \BestGroupModel{} with
+\BestGroupEmbedding, reaches \BestGroupAcc\%. Accuracy falls in \PositiveGaps{} of
+\Configurations{} configurations when families are grouped, with a median loss of
+\MedianGap{} points. In the controlled single-model comparison, AdaBoost falls from
+\LeakStrat\% to \LeakGroup\% (MCC \LeakStratMCC{} to \LeakGroupMCC), a gap of \LeakGap{}
+points attributable to the change of protocol, which lets sibling variants cross folds.
+Boosted ensembles are among the strongest models under both protocols.
+
+\subsection{RQ2: Provenance Alone}
+The provenance rule reaches \ProvAcc\% accuracy, MCC \ProvMCC{} and CR \ProvCR\%. The number of
+configurations, out of \Configurations, that exceed its accuracy is only
+\AboveProvStrat{} under stratified and \AboveProvGroup{} under family-grouped CV. The cause is visible in
+Table~\ref{tab:dataset}: the two large open-source repositories and the local clean set
+contain no Trojans, whereas almost every Zenodo file is infected. On the full corpus,
+AdaBoost scores MCC \FullPaperMCC{} at the \emph{paper} level and \FullMaskedMCC{} when
+masked. A full-corpus score therefore cannot be read as the ability to detect Trojan logic,
+because provenance alone separates most of the classes.
+
+\begin{table}[t]
+\caption{Matched-Family Controls (Mean of \Seeds{} Fold Assignments; BA, CR, TR in \%)}
+\label{tab:controls}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/tab_controls.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{controls.pdf}
+\caption{MCC on matched families. Hatching marks the \emph{scrubbed} level, whose
+placeholders are themselves associated with the label.}
+\label{fig:controls}
+\end{figure}
+
+\subsection{RQ3: What Survives Controlled Comparison}
+Table~\ref{tab:controls} and Fig.~\ref{fig:controls} restrict evaluation to matched
+families. Code length alone is uninformative (MCC \MLengthMCC, CI \MLengthCI). Removing
+comments gives MCC \MCommentsMCC{} and the \emph{paper} filter \MPaperMCC{}
+(CI \MPaperCI; range over seeds \MPaperRange), so the keyword filter changes little.
+Masking all names and numbers lowers MCC to \MMaskedMCC{} (CI \MMaskedCI) and CR to
+\MMaskedCR\%. The paired drop from \emph{paper} to \emph{masked} is \Drop{} (CI \DropCI).
+Some signal beyond names and length therefore remains, since the masked interval lies
+above that of the length baseline, but it is weak.
+
+Counter-intuitively, the \emph{scrubbed} level scores \emph{higher} (MCC \MScrubMCC, CI
+\MScrubCI) than the \emph{paper} level, although it removes more. Its placeholders
+(\texttt{sig\_n}, \texttt{aux\_sig} and the constant \texttt{0000A5A5}) occur in
+\MarkTrojan{} of \Trojan{} Trojan files and only \MarkClean{} of \Clean{} clean files: the
+act of removing a clue created another. Other strings found only in Trojan files include,
+with file counts, \LeakTokens. Such descriptive names and ``magic'' constants are artefacts
+of how the Trojans were written, and an adversary need not use them.
+
+\subsection{RQ4a: Zero-Shot LLM}
+On the \LLMMatched{} matched designs the recorded LLM attains \LLMAcc\% accuracy, BA
+\LLMBA\%, TR \LLMTR\% (\LLMTP{} detected, \LLMFN{} missed) and CR \LLMCR\% (\LLMTN{} of
+\LLMTN{} clean designs, exact CI \LLMCRCI\%), for an MCC of \LLMMCC{} (CI \LLMCI), with
+\LLMUnparsed{} unparsed answers and a mean latency of \LLMLatency\,s. The misses cluster:
+four families account for \TopMissShare{} of \LLMFN. A separate sample of \CoreN{} large
+clean cores, with input capped at 12\,000 characters, produced \CoreFP{} false positives
+(upper bound \CoreUpper\%).
+
+Trojan recall was \MarkerWithRecall\% (\MarkerWithHit/\MarkerWithN) when a placeholder was
+present and \MarkerWithoutRecall\% (\MarkerWithoutHit/\MarkerWithoutN) when it was not
+(Fisher $p=\MarkerP$), so we detect no dependence of recall on placeholders. This does not
+exclude their influence, nor that of other residual hints. The AdaBoost model trained on
+the same scrubbed matched text attains MCC \MScrubMCC; the two intervals overlap and we make
+no claim that either detector is superior.
+
+\begin{table}[t]
+\caption{Cascade on \CascadeN{} Matched Designs (CR, TR, Calls Saved in \%)}
+\label{tab:cascade}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_cascade.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{cascade.pdf}
+\caption{Recall and saved LLM calls as the uncertainty window of \eqref{eq:cascade}
+widens.}
+\label{fig:cascade}
+\end{figure}
+
+\subsection{RQ4b: Cascade}
+Table~\ref{tab:cascade} and Fig.~\ref{fig:cascade} show the trade-off. The ML screen alone
+gives MCC \CMLMCC{} and CR \CMLCR\%. (This differs from Table~\ref{tab:controls} because
+the screen is trained on all designs, calibrated, and evaluated on one split.) The
+$[0.3,0.7)$ window saves \CBalSaved\% of LLM calls at MCC \CBalMCC; the $[0.2,0.8)$ window
+saves \CWideSaved\% at MCC \CWideMCC{} with CR \CWideCR\%, close to the LLM alone. McNemar
+tests find no significant difference between the $[0.3,0.7)$ cascade and either the LLM
+($p=\McNemarBalLLM$) or the ML screen ($p=\McNemarBalML$). Since the windows were not
+selected on held-out data, preferring any one of them is exploratory.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{localization.pdf}
+\caption{Line-localisation hit rate for all paired Trojans and for the subtle subset (at
+most 30\% of lines changed).}
+\label{fig:localization}
+\end{figure}
+
+\subsection{RQ4c: Line Localisation}
+Across \LocAllFiles{} paired Trojans (Fig.~\ref{fig:localization}), the top-ranked line is
+a changed line \LocAllOneModel\% of the time, against \LocAllOneRandom\% by chance (lift CI
+\LocAllOneVsRandom{} points). Many variants rewrite much of the file, which makes chance
+high. On the \LocSubtleFiles{} subtle Trojans from \LocSubtleFamilies{} families, top-5
+reaches \LocSubtleFiveModel\% against \LocSubtleFiveRandom\% by chance (CI
+\LocSubtleFiveVsRandom) and \LocSubtleFiveLength\% for the longest-line heuristic (CI
+\LocSubtleFiveVsLength). The localiser thus beats chance there, but its advantage over a
+trivial length heuristic is not established.
+
+\section{Discussion}
+\subsection{Relation to the Reference Study}
+The best published results in\cite{hayashi2025} are 97.26\% accuracy with 94.60\% recall
+for NLP\,+\,ML and 84.30\% accuracy for its best LLM prompt, with recall above 98\% for
+checklist and role prompts. They were obtained on 3\,808 samples from more benchmarks, not
+all publicly available to us, with different tooling and LLMs, so they are not directly
+comparable with ours. Our findings identify risks that any corpus assembled from separate
+clean and infected sources should test for; they do not show that the published numbers are
+caused by them.
+
+\subsection{Evaluation Checklist}
+We recommend that RTL Trojan studies:
+\begin{enumerate}
+\item report a provenance-only baseline next to every detector;
+\item keep all variants of a design in one fold;
+\item draw clean and infected examples from the same families and sources;
+\item report MCC, CR and a majority-class baseline, not accuracy alone;
+\item include a control with identifiers and constants masked;
+\item verify that sanitisation leaves no class-dependent placeholder;
+\item compare localisation with length-based as well as random ranking;
+\item average small-sample results over several splits, give clustered intervals, and
+publish raw LLM responses.
+\end{enumerate}
+
+\section{Threats to Validity}
+\emph{Construct validity.} The Zenodo Trojans are LLM-generated and we did not verify them
+by simulation. A generator's coding style can remain a shortcut even after masking. Families
+are defined by file name, so near-duplicates across families may remain.
+\emph{Internal validity.} The matched set holds only \MatchedClean{} clean designs, so
+estimates vary with the split. A few matched families pair local clean and local Trojan
+files that are also labelled as different sources. The cascade uses one split.
+\emph{External validity.} We study one corpus mix, one LLM and one prompt. Part of the
+corpus was published in June 2024~\cite{dataset}, around the model's stated knowledge cutoff
+\cite{gptoss2025}, so prior exposure cannot be excluded. The LLM-embedding experiments and
+Llama prompt strategies of~\cite{hayashi2025} were not reproduced.
+
+\section{Conclusion}
+High accuracy for text-based RTL Trojan detection can arise largely from how a corpus was
+assembled. On our data a rule that ignores code reaches \ProvAcc\% accuracy, above every
+family-grouped classifier. With families matched, a lexical detector retains an MCC of
+\MPaperMCC{}, and \MMaskedMCC{} without any names or constants: better than length alone,
+but far from deployable. A zero-shot LLM was more conservative on clean code, yet saw text
+with residual hints. Progress needs matched, multi-source, simulation-verified benchmarks,
+and evaluating LLMs on fully masked code is the natural next experiment.
+
+\section*{Reproducibility}
+The code, designs, recorded LLM responses and the script that generates every figure, table
+and in-text result of this study are available at
+\url{https://github.com/sobhitakarri/HST_endsem}.
+
+\section*{Acknowledgment}
+A generative AI assistant (Anthropic Claude) was used to help restructure and debug the
+code, to write the figure, table and audit scripts, and to draft the text of this paper.
+The authors are responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,120 @@
+{
+  "sanitization": "paper",
+  "all": {
+    "files": 267,
+    "families": 30,
+    "top_k": {
+      "1": {
+        "model": 62.55,
+        "length": 55.56,
+        "random": 42.25,
+        "lift_over_random_ci95": [
+          6.823,
+          33.7672
+        ],
+        "lift_over_length_ci95": [
+          -4.9109,
+          19.0581
+        ]
+      },
+      "3": {
+        "model": 76.03,
+        "length": 74.79,
+        "random": 71.95,
+        "lift_over_random_ci95": [
+          -8.5068,
+          15.3773
+        ],
+        "lift_over_length_ci95": [
+          -0.8582,
+          3.777
+        ]
+      },
+      "5": {
+        "model": 88.76,
+        "length": 83.52,
+        "random": 82.65,
+        "lift_over_random_ci95": [
+          -5.5734,
+          15.616
+        ],
+        "lift_over_length_ci95": [
+          -0.0041,
+          12.88
+        ]
+      },
+      "10": {
+        "model": 97.0,
+        "length": 94.0,
+        "random": 92.22,
+        "lift_over_random_ci95": [
+          -0.6589,
+          10.4179
+        ],
+        "lift_over_length_ci95": [
+          -0.7297,
+          10.4936
+        ]
+      }
+    }
+  },
+  "subtle": {
+    "max_changed_fraction": 0.3,
+    "files": 91,
+    "families": 16,
+    "top_k": {
+      "1": {
+        "model": 38.46,
+        "length": 35.65,
+        "random": 14.98,
+        "lift_over_random_ci95": [
+          0.3624,
+          51.9232
+        ],
+        "lift_over_length_ci95": [
+          -1.0549,
+          8.2332
+        ]
+      },
+      "3": {
+        "model": 51.65,
+        "length": 46.15,
+        "random": 38.1,
+        "lift_over_random_ci95": [
+          -11.0541,
+          42.1539
+        ],
+        "lift_over_length_ci95": [
+          -0.8219,
+          14.145
+        ]
+      },
+      "5": {
+        "model": 81.32,
+        "length": 67.04,
+        "random": 54.4,
+        "lift_over_random_ci95": [
+          14.656,
+          39.9706
+        ],
+        "lift_over_length_ci95": [
+          -2.1978,
+          31.5806
+        ]
+      },
+      "10": {
+        "model": 93.41,
+        "length": 85.71,
+        "random": 77.37,
+        "lift_over_random_ci95": [
+          3.3571,
+          27.8893
+        ],
+        "lift_over_length_ci95": [
+          -3.1258,
+          26.895
+        ]
+      }
+    }
+  }
+}

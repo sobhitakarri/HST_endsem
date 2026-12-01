@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+Window & $[\tau_l,\tau_h)$ & CR & TR & MCC & Calls & Saved \\
+\midrule
+ML only & -- & 58.1 & 94.0 & 0.50 & 0 & 100.0 \\
+Narrow & $[0.4,0.6)$ & 61.3 & 89.8 & 0.43 & 40 & 86.5 \\
+Balanced & $[0.3,0.7)$ & 71.0 & 90.2 & 0.51 & 64 & 78.5 \\
+Wide & $[0.2,0.8)$ & 87.1 & 89.5 & 0.60 & 104 & 65.0 \\
+Conservative & $[0.1,0.9)$ & 87.1 & 88.3 & 0.58 & 178 & 40.1 \\
+LLM only & all & 100.0 & 84.2 & 0.60 & 297 & 0.0 \\
+\bottomrule
+\end{tabular}

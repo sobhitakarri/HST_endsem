@@ -1,0 +1,93 @@
+{
+  "cache_file": "gpt-oss-120b__security_analyst_v1.jsonl",
+  "model": "openai/gpt-oss-120b",
+  "prompt": "security_analyst_v1_scrubbed",
+  "dataset_designs": 396,
+  "matched_designs": 299,
+  "all_cached": {
+    "n": 299,
+    "accuracy": 85.95,
+    "balanced_acc": 92.13,
+    "trojan_recall": 84.27,
+    "clean_recall": 100.0,
+    "precision": 100.0,
+    "f1": 91.46,
+    "mcc": 0.6037,
+    "tp": 225,
+    "fp": 0,
+    "tn": 32,
+    "fn": 42,
+    "n_cached": 299,
+    "n_unparsed": 0,
+    "mcc_95ci": [
+      0.4939,
+      0.7435
+    ],
+    "clean_recall_95ci": [
+      89.11,
+      100.0
+    ],
+    "mean_latency_s": 1.29
+  },
+  "matched": {
+    "n": 297,
+    "accuracy": 85.86,
+    "balanced_acc": 92.11,
+    "trojan_recall": 84.21,
+    "clean_recall": 100.0,
+    "precision": 100.0,
+    "f1": 91.43,
+    "mcc": 0.598,
+    "tp": 224,
+    "fp": 0,
+    "tn": 31,
+    "fn": 42,
+    "n_cached": 297,
+    "n_unparsed": 0,
+    "mcc_95ci": [
+      0.4921,
+      0.7511
+    ],
+    "clean_recall_95ci": [
+      88.78,
+      100.0
+    ],
+    "mean_latency_s": 1.291
+  },
+  "trojan_recall_by_marker": {
+    "with_marker": {
+      "detected": 180,
+      "n": 211,
+      "recall": 85.31
+    },
+    "without_marker": {
+      "detected": 45,
+      "n": 56,
+      "recall": 80.36
+    },
+    "fisher_exact_p": 0.409
+  },
+  "missed_trojans_by_family": {
+    "crypto_wallet2_top": 8,
+    "CTLR_Unit_RV32I": 7,
+    "ALU_RV32I": 5,
+    "Branch_CTLR": 4,
+    "random": 4,
+    "sha256_functions": 3,
+    "bip39": 3,
+    "main_pll": 2,
+    "uart_rx": 2,
+    "virtual_wire": 2,
+    "sha256_transform": 1,
+    "uart_tx": 1
+  },
+  "clean_core_check": {
+    "n": 25,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "false_positive_rate_95ci": [
+      0.0,
+      13.72
+    ]
+  }
+}

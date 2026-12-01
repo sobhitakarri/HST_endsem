@@ -1,0 +1,57 @@
+sanitization,n_splits,embedding,protocol,model,n,accuracy,balanced_acc,trojan_recall,clean_recall,precision,f1,mcc,tp,fp,tn,fn
+paper,10,tfidf,stratified,Gradient Boosting,396,92.68,90.87,95.91,85.83,93.48,94.68,0.8301,258,18,109,11
+paper,10,tfidf,stratified,LightGBM,396,92.68,91.49,94.8,88.19,94.44,94.62,0.8316,255,15,112,14
+paper,10,tfidf,stratified,Ada Boost,396,92.42,91.1,94.8,87.4,94.1,94.44,0.8255,255,16,111,14
+paper,10,tfidf,stratified,XGBoost,396,91.92,89.27,96.65,81.89,91.87,94.2,0.8118,260,23,104,9
+paper,10,tfidf,stratified,Random Forest,396,91.67,88.67,97.03,80.31,91.26,94.05,0.806,261,25,102,8
+paper,10,tfidf,stratified,Extra Trees,396,90.91,87.49,97.03,77.95,90.31,93.55,0.7881,261,28,99,8
+paper,10,tfidf,stratified,Quadratic Discriminant Analysis,396,89.65,85.11,97.77,72.44,88.26,92.77,0.7594,263,35,92,6
+paper,10,tfidf,stratified,SVM (linear),396,89.65,85.31,97.4,73.23,88.51,92.74,0.7587,262,34,93,7
+paper,10,tfidf,stratified,Ridge,396,89.65,85.31,97.4,73.23,88.51,92.74,0.7587,262,34,93,7
+paper,10,tfidf,stratified,Logistic Regression,396,89.39,85.13,97.03,73.23,88.47,92.55,0.7523,261,34,93,8
+paper,10,tfidf,stratified,Naive Bayes,396,87.88,82.76,97.03,68.5,86.71,91.58,0.7163,261,40,87,8
+paper,10,tfidf,stratified,Decision Tree,396,86.87,83.48,92.94,74.02,88.34,90.58,0.692,250,33,94,19
+paper,10,tfidf,stratified,K Neighbors,396,86.36,83.52,91.45,75.59,88.81,90.11,0.6825,246,31,96,23
+paper,10,tfidf,stratified,Linear Discriminant Analysis,396,73.74,67.78,84.39,51.18,78.55,81.36,0.3738,227,62,65,42
+paper,10,tfidf,grouped,LightGBM,396,84.85,86.77,81.41,92.13,95.63,87.95,0.6951,219,10,117,50
+paper,10,tfidf,grouped,XGBoost,396,83.08,85.88,78.07,93.7,96.33,86.24,0.6734,210,8,119,59
+paper,10,tfidf,grouped,Ada Boost,396,82.32,85.33,76.95,93.7,96.28,85.54,0.662,207,8,119,62
+paper,10,tfidf,grouped,Gradient Boosting,396,81.06,83.98,75.84,92.13,95.33,84.47,0.6365,204,10,117,65
+paper,10,tfidf,grouped,SVM (linear),396,78.28,79.65,75.84,83.46,90.67,82.59,0.5588,204,21,106,65
+paper,10,tfidf,grouped,Ridge,396,76.01,79.02,70.63,87.4,92.23,80.0,0.5422,190,16,111,79
+paper,10,tfidf,grouped,Naive Bayes,396,75.0,75.99,73.23,78.74,87.95,79.92,0.4894,197,27,100,72
+paper,10,tfidf,grouped,Decision Tree,396,73.74,75.68,70.26,81.1,88.73,78.42,0.4808,189,24,103,80
+paper,10,tfidf,grouped,Random Forest,396,73.48,78.4,64.68,92.13,94.57,76.82,0.5317,174,10,117,95
+paper,10,tfidf,grouped,Logistic Regression,396,70.96,73.84,65.8,81.89,88.5,75.48,0.4452,177,23,104,92
+paper,10,tfidf,grouped,Extra Trees,396,69.95,76.22,58.74,93.7,95.18,72.64,0.496,158,8,119,111
+paper,10,tfidf,grouped,K Neighbors,396,60.1,67.31,47.21,87.4,88.81,61.65,0.3364,127,16,111,142
+paper,10,tfidf,grouped,Linear Discriminant Analysis,396,59.85,59.64,60.22,59.06,75.7,67.08,0.1806,162,52,75,107
+paper,10,tfidf,grouped,Quadratic Discriminant Analysis,396,59.09,66.98,44.98,88.98,89.63,59.9,0.3344,121,14,113,148
+paper,10,bow,stratified,Ada Boost,396,94.19,92.61,97.03,88.19,94.57,95.78,0.8655,261,15,112,8
+paper,10,bow,stratified,LightGBM,396,93.43,92.05,95.91,88.19,94.51,95.2,0.8483,258,15,112,11
+paper,10,bow,stratified,XGBoost,396,92.17,90.08,95.91,84.25,92.81,94.33,0.8181,258,20,107,11
+paper,10,bow,stratified,Random Forest,396,92.17,90.08,95.91,84.25,92.81,94.33,0.8181,258,20,107,11
+paper,10,bow,stratified,Gradient Boosting,396,91.92,89.9,95.54,84.25,92.78,94.14,0.8123,257,20,107,12
+paper,10,bow,stratified,Decision Tree,396,91.41,89.32,95.17,83.46,92.42,93.77,0.8005,256,21,106,13
+paper,10,bow,stratified,Extra Trees,396,91.16,88.09,96.65,79.53,90.91,93.69,0.7939,260,26,101,9
+paper,10,bow,stratified,Logistic Regression,396,90.4,87.33,95.91,78.74,90.53,93.14,0.7758,258,27,100,11
+paper,10,bow,stratified,SVM (linear),396,88.38,84.38,95.54,73.23,88.32,91.79,0.7271,257,34,93,12
+paper,10,bow,stratified,Ridge,396,88.13,82.95,97.4,68.5,86.75,91.77,0.7229,262,40,87,7
+paper,10,bow,stratified,Naive Bayes,396,87.88,82.56,97.4,67.72,86.47,91.61,0.717,262,41,86,7
+paper,10,bow,stratified,K Neighbors,396,86.87,82.64,94.42,70.87,87.29,90.71,0.6904,254,37,90,15
+paper,10,bow,stratified,Quadratic Discriminant Analysis,396,82.07,72.05,100.0,44.09,79.12,88.34,0.5906,269,71,56,0
+paper,10,bow,stratified,Linear Discriminant Analysis,396,78.79,74.62,86.25,62.99,83.15,84.67,0.5037,232,47,80,37
+paper,10,bow,grouped,Ada Boost,396,86.36,88.51,82.53,94.49,96.94,89.16,0.7279,222,7,120,47
+paper,10,bow,grouped,LightGBM,396,84.85,86.98,81.04,92.91,96.04,87.9,0.6979,218,9,118,51
+paper,10,bow,grouped,Extra Trees,396,84.6,86.58,81.04,92.13,95.61,87.73,0.691,218,10,117,51
+paper,10,bow,grouped,XGBoost,396,84.34,86.61,80.3,92.91,96.0,87.45,0.6899,216,9,118,53
+paper,10,bow,grouped,Random Forest,396,82.58,85.51,77.32,93.7,96.3,85.77,0.6658,208,8,119,61
+paper,10,bow,grouped,Gradient Boosting,396,80.3,83.42,74.72,92.13,95.26,83.75,0.6254,201,10,117,68
+paper,10,bow,grouped,Decision Tree,396,78.03,81.13,72.49,89.76,93.75,81.76,0.5819,195,13,114,74
+paper,10,bow,grouped,Naive Bayes,396,76.26,77.12,74.72,79.53,88.55,81.05,0.5119,201,26,101,68
+paper,10,bow,grouped,Quadratic Discriminant Analysis,396,73.74,66.54,86.62,46.46,77.41,81.75,0.3615,233,68,59,36
+paper,10,bow,grouped,Logistic Regression,396,73.48,76.33,68.4,84.25,90.2,77.8,0.4917,184,20,107,85
+paper,10,bow,grouped,SVM (linear),396,69.44,71.48,65.8,77.17,85.92,74.53,0.4014,177,29,98,92
+paper,10,bow,grouped,K Neighbors,396,66.16,70.94,57.62,84.25,88.57,69.82,0.3935,155,20,107,114
+paper,10,bow,grouped,Ridge,396,64.39,64.23,64.68,63.78,79.09,71.17,0.2674,174,46,81,95
+paper,10,bow,grouped,Linear Discriminant Analysis,396,60.1,57.33,65.06,49.61,73.22,68.9,0.1399,175,64,63,94

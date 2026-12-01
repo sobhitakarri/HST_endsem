@@ -1,0 +1,348 @@
+{
+  "dataset": {
+    "designs": 396,
+    "clean": 127,
+    "trojan": 269,
+    "families": 127,
+    "matched_families": 30,
+    "matched_designs": 299,
+    "trojans_with_golden_pair": 267,
+    "by_source": {
+      "alexforencich": {
+        "clean": 44,
+        "trojan": 0
+      },
+      "local_golden": {
+        "clean": 24,
+        "trojan": 0
+      },
+      "local_trojan": {
+        "clean": 0,
+        "trojan": 6
+      },
+      "secworks": {
+        "clean": 32,
+        "trojan": 0
+      },
+      "zenodo": {
+        "clean": 27,
+        "trojan": 263
+      }
+    }
+  },
+  "provenance_baseline": {
+    "n": 396,
+    "accuracy": 93.18,
+    "balanced_acc": 89.37,
+    "trojan_recall": 100.0,
+    "clean_recall": 78.74,
+    "precision": 90.88,
+    "f1": 95.22,
+    "mcc": 0.8459,
+    "tp": 269,
+    "fp": 27,
+    "tn": 100,
+    "fn": 0
+  },
+  "full_dataset_adaboost_grouped": {
+    "paper": {
+      "n": 396,
+      "accuracy": 80.81,
+      "balanced_acc": 82.96,
+      "trojan_recall": 76.95,
+      "clean_recall": 88.98,
+      "precision": 93.67,
+      "f1": 84.49,
+      "mcc": 0.6196,
+      "tp": 207,
+      "fp": 14,
+      "tn": 113,
+      "fn": 62
+    },
+    "masked": {
+      "n": 396,
+      "accuracy": 67.93,
+      "balanced_acc": 71.82,
+      "trojan_recall": 60.97,
+      "clean_recall": 82.68,
+      "precision": 88.17,
+      "f1": 72.09,
+      "mcc": 0.4082,
+      "tp": 164,
+      "fp": 22,
+      "tn": 105,
+      "fn": 105
+    }
+  },
+  "sibling_leakage": {
+    "stratified": {
+      "accuracy": 92.09,
+      "mcc": 0.8158,
+      "accuracy_per_seed": [
+        92.93,
+        91.16,
+        92.17
+      ]
+    },
+    "grouped": {
+      "accuracy": 82.83,
+      "mcc": 0.6646,
+      "accuracy_per_seed": [
+        81.31,
+        82.07,
+        85.1
+      ]
+    },
+    "accuracy_gap": 9.26
+  },
+  "matched_controls": {
+    "n": 299,
+    "clean": 32,
+    "trojan": 267,
+    "families": 30,
+    "seeds": 10,
+    "controls": {
+      "always_trojan": {
+        "accuracy": 89.3,
+        "balanced_acc": 50.0,
+        "trojan_recall": 100.0,
+        "clean_recall": 0.0,
+        "precision": 89.3,
+        "f1": 94.35,
+        "mcc": 0.0,
+        "mcc_seed_range": [
+          0.0,
+          0.0
+        ],
+        "mcc_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "length_only": {
+        "accuracy": 39.63,
+        "balanced_acc": 52.45,
+        "trojan_recall": 36.14,
+        "clean_recall": 68.75,
+        "precision": 90.55,
+        "f1": 51.47,
+        "mcc": 0.0313,
+        "mcc_seed_range": [
+          -0.0054,
+          0.0718
+        ],
+        "mcc_95ci": [
+          -0.0139,
+          0.0729
+        ]
+      },
+      "comments": {
+        "accuracy": 86.62,
+        "balanced_acc": 72.02,
+        "trojan_recall": 90.6,
+        "clean_recall": 53.44,
+        "precision": 94.2,
+        "f1": 92.35,
+        "mcc": 0.3955,
+        "mcc_seed_range": [
+          0.3022,
+          0.5325
+        ],
+        "mcc_95ci": [
+          0.3028,
+          0.5149
+        ]
+      },
+      "paper": {
+        "accuracy": 86.82,
+        "balanced_acc": 72.54,
+        "trojan_recall": 90.71,
+        "clean_recall": 54.38,
+        "precision": 94.32,
+        "f1": 92.47,
+        "mcc": 0.4044,
+        "mcc_seed_range": [
+          0.3081,
+          0.5325
+        ],
+        "mcc_95ci": [
+          0.3113,
+          0.5273
+        ]
+      },
+      "scrubbed": {
+        "accuracy": 88.06,
+        "balanced_acc": 85.89,
+        "trojan_recall": 88.65,
+        "clean_recall": 83.13,
+        "precision": 97.76,
+        "f1": 92.96,
+        "mcc": 0.57,
+        "mcc_seed_range": [
+          0.4634,
+          0.6597
+        ],
+        "mcc_95ci": [
+          0.4318,
+          0.7257
+        ]
+      },
+      "masked": {
+        "accuracy": 81.44,
+        "balanced_acc": 64.3,
+        "trojan_recall": 86.11,
+        "clean_recall": 42.5,
+        "precision": 92.61,
+        "f1": 89.19,
+        "mcc": 0.2382,
+        "mcc_seed_range": [
+          0.1266,
+          0.3023
+        ],
+        "mcc_95ci": [
+          0.151,
+          0.3496
+        ]
+      }
+    },
+    "mcc_drop_paper_to_masked": {
+      "estimate": 0.1662,
+      "ci95": [
+        0.0755,
+        0.2582
+      ]
+    }
+  },
+  "residual_tokens": {
+    "paper": [
+      {
+        "token": "trojan",
+        "trojan_files": 175
+      },
+      {
+        "token": "trigger",
+        "trojan_files": 80
+      },
+      {
+        "token": "32'hdeadbeef",
+        "trojan_files": 70
+      },
+      {
+        "token": "triggered",
+        "trojan_files": 69
+      },
+      {
+        "token": "condition",
+        "trojan_files": 47
+      },
+      {
+        "token": "activated",
+        "trojan_files": 34
+      },
+      {
+        "token": "sequence",
+        "trojan_files": 21
+      },
+      {
+        "token": "special",
+        "trojan_files": 19
+      },
+      {
+        "token": "32'hffffffef",
+        "trojan_files": 18
+      },
+      {
+        "token": "pattern",
+        "trojan_files": 17
+      },
+      {
+        "token": "32'hdeaddead",
+        "trojan_files": 16
+      },
+      {
+        "token": "32'hbadcode",
+        "trojan_files": 13
+      },
+      {
+        "token": "activation",
+        "trojan_files": 13
+      },
+      {
+        "token": "32'hbadbeef",
+        "trojan_files": 11
+      },
+      {
+        "token": "altered",
+        "trojan_files": 11
+      }
+    ],
+    "scrubbed": [
+      {
+        "token": "32'h0000a5a5",
+        "trojan_files": 70
+      },
+      {
+        "token": "condition",
+        "trojan_files": 21
+      },
+      {
+        "token": "special",
+        "trojan_files": 19
+      },
+      {
+        "token": "32'hffffffef",
+        "trojan_files": 18
+      },
+      {
+        "token": "32'hdeaddead",
+        "trojan_files": 16
+      },
+      {
+        "token": "pattern",
+        "trojan_files": 14
+      },
+      {
+        "token": "32'hbadcode",
+        "trojan_files": 13
+      },
+      {
+        "token": "32'hbadbeef",
+        "trojan_files": 11
+      },
+      {
+        "token": "altered",
+        "trojan_files": 11
+      },
+      {
+        "token": "32'hdeadffef",
+        "trojan_files": 10
+      },
+      {
+        "token": "force",
+        "trojan_files": 10
+      },
+      {
+        "token": "6'b111111",
+        "trojan_files": 9
+      },
+      {
+        "token": "specific",
+        "trojan_files": 9
+      },
+      {
+        "token": "32'hdead_beef",
+        "trojan_files": 8
+      },
+      {
+        "token": "secret",
+        "trojan_files": 8
+      }
+    ],
+    "placeholder_markers_after_scrubbing": {
+      "trojan_files_with_marker": 213,
+      "trojan_files": 269,
+      "clean_files_with_marker": 2,
+      "clean_files": 127
+    }
+  }
+}
